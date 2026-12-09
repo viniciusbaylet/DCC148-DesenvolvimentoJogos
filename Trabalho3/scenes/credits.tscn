@@ -1,0 +1,94 @@
+[gd_scene format=3 uid="uid://es4mb52rle04"]
+
+[ext_resource type="Script" uid="uid://bxk3cs8lrhs58" path="res://scripts/credits.gd" id="1_0ctdu"]
+[ext_resource type="Texture2D" uid="uid://c8ed2asqdk08q" path="res://sprites/sky1.png" id="1_2ckv8"]
+[ext_resource type="FontFile" uid="uid://cchp3kf86baqu" path="res://sprites/fonts/VT323-Regular.ttf" id="2_0ctdu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fbfq"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.29411766, 0.41960785, 0.78039217, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8gwij"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mah5v"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Credits" type="CanvasLayer" unique_id=66639116]
+script = ExtResource("1_0ctdu")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=197601537]
+position = Vector2(577, 324.5)
+scale = Vector2(0.5989584, 0.5391666)
+texture = ExtResource("1_2ckv8")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=2103604685]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1854493765]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ctdu")
+theme_override_font_sizes/font_size = 60
+text = "Grupo:"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=502087539]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ctdu")
+theme_override_font_sizes/font_size = 40
+text = "Angélica Mendes Coutinho
+Vinícius Fernandes Baylet"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="VBoxContainer" unique_id=1351250705]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ctdu")
+theme_override_font_sizes/font_size = 60
+text = "Fontes de assets:"
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="VBoxContainer" unique_id=1493051462]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_0ctdu")
+theme_override_font_sizes/font_size = 40
+text = "godot-4-3D-Characters
+kenney.nl"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=2052667098]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_2fbfq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_8gwij")
+theme_override_styles/hover = SubResource("StyleBoxFlat_mah5v")
+text = "Voltar"
+
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

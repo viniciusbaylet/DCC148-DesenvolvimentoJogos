@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cbeiwnl2yt1ty"]
+
+[ext_resource type="PackedScene" uid="uid://cy36aygvs66pn" path="res://sprites/gdquest_gobot/gobot_skin.tscn" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cwl0lx7y4qawy" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h0jfm"]
+radius = 0.40478516
+height = 1.6098633
+
+[node name="Player" type="CharacterBody3D" unique_id=193804131]
+script = ExtResource("1_g2els")
+move_speed = null
+acceleration = null
+
+[node name="GobotSkin" parent="." unique_id=387738634 instance=ExtResource("1_3vyb7")]
+unique_name_in_owner = true
+transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=954561915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60003924, 0)
+shape = SubResource("CapsuleShape3D_h0jfm")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=873632891]
+transform = Transform3D(-0.104159676, 0, -0.9945606, 0, 1, 0, 0.9945606, 0, -0.104159676, -5.3509493, 1.821909, 0)

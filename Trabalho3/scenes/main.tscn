@@ -1,0 +1,122 @@
+[gd_scene format=3 uid="uid://bwswn8i5js0fb"]
+
+[ext_resource type="Texture2D" uid="uid://c8ed2asqdk08q" path="res://sprites/sky1.png" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://girnxg8vm7xn" path="res://scripts/main.gd" id="1_sugp2"]
+[ext_resource type="FontFile" uid="uid://cchp3kf86baqu" path="res://sprites/fonts/VT323-Regular.ttf" id="2_sugp2"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oyc3x"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 0.33333334, 0.34509805, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gksht"]
+content_margin_left = 20.0
+content_margin_top = 2.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7764706, 0, 0.14901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y67t3"]
+content_margin_left = 20.0
+content_margin_top = 4.0
+content_margin_right = 20.0
+content_margin_bottom = 4.0
+bg_color = Color(0.7764706, 0, 0.14901961, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0wfyh"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.29411766, 0.41960785, 0.78039217, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sugp2"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jyhfs"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="Main" type="CanvasLayer" unique_id=1484814703]
+script = ExtResource("1_sugp2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1582618813]
+position = Vector2(577, 324.5)
+scale = Vector2(0.5989584, 0.5391666)
+texture = ExtResource("1_0wfyh")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1704797054]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1611427863]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sugp2")
+theme_override_font_sizes/font_size = 60
+text = "DCC 148 - Desenvolvimento de Jogos"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=41267095]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_sugp2")
+theme_override_font_sizes/font_size = 40
+text = "Trabalho 3"
+horizontal_alignment = 1
+
+[node name="StartButton" type="Button" parent="VBoxContainer" unique_id=577963092]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 24
+theme_override_styles/normal = SubResource("StyleBoxFlat_oyc3x")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gksht")
+theme_override_styles/hover = SubResource("StyleBoxFlat_y67t3")
+text = "Jogar"
+
+[node name="CreditsButton" type="Button" parent="VBoxContainer" unique_id=366201648]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_0wfyh")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_sugp2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jyhfs")
+text = "Créditos"
+
+[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="VBoxContainer/CreditsButton" to="." method="_on_credits_button_pressed"]
