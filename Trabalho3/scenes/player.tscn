@@ -2,6 +2,8 @@
 
 [ext_resource type="PackedScene" uid="uid://cy36aygvs66pn" path="res://sprites/gdquest_gobot/gobot_skin.tscn" id="1_3vyb7"]
 [ext_resource type="Script" uid="uid://cwl0lx7y4qawy" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://c1thmkbcph7cp" path="res://scripts/camera_spring_arm.gd" id="3_dqkch"]
+[ext_resource type="Script" uid="uid://spc86th4cc1d" path="res://scripts/camera_3d.gd" id="4_qlg0r"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h0jfm"]
 radius = 0.40478516
@@ -11,13 +13,19 @@ height = 1.6098633
 script = ExtResource("1_g2els")
 
 [node name="GobotSkin" parent="." unique_id=387738634 instance=ExtResource("1_3vyb7")]
-unique_name_in_owner = true
 transform = Transform3D(-0.25881904, 0, 0.9659258, 0, 1, 0, -0.9659258, 0, -0.25881904, 0, 0, 0)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=954561915]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.60003924, 0)
 shape = SubResource("CapsuleShape3D_h0jfm")
 
-[node name="Camera3D" type="Camera3D" parent="." unique_id=873632891]
-unique_name_in_owner = true
-transform = Transform3D(-0.104159676, 0, -0.9945606, 0, 1, 0, 0.9945606, 0, -0.104159676, -5.3509493, 1.821909, 0)
+[node name="SpringArmPivot" type="Node3D" parent="." unique_id=1279795427]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9733081, 0)
+script = ExtResource("3_dqkch")
+
+[node name="SpringArm3D" type="SpringArm3D" parent="SpringArmPivot" unique_id=593987471]
+
+[node name="SpringPosition" type="Node3D" parent="SpringArmPivot/SpringArm3D" unique_id=1740528104]
+
+[node name="Camera3D" type="Camera3D" parent="SpringArmPivot" unique_id=7075395]
+script = ExtResource("4_qlg0r")
