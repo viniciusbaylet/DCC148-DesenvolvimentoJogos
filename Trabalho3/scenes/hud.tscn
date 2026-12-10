@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://6vkgwmyaq70a"]
+
+[ext_resource type="Script" uid="uid://vngj7mkactu6" path="res://scripts/hud.gd" id="1_ahhtf"]
+
+[node name="HUD" type="CanvasLayer" unique_id=1496877485]
+script = ExtResource("1_ahhtf")
+
+[node name="CoinsLabel" type="Label" parent="." unique_id=1003302602]
+offset_left = 32.0
+offset_top = 21.0
+offset_right = 72.0
+offset_bottom = 44.0
+theme_override_font_sizes/font_size = 20
+text = "Moedas: 0/4"
+
+[node name="CoinsLabel2" type="Label" parent="." unique_id=1130547895]
+offset_left = 152.0
+offset_top = 20.0
+offset_right = 192.0
+offset_bottom = 48.0
+theme_override_font_sizes/font_size = 20
+text = "🪙"

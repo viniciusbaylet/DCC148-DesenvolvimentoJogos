@@ -1,8 +1,10 @@
 [gd_scene format=3 uid="uid://dackk66amstpg"]
 
 [ext_resource type="PackedScene" uid="uid://cbeiwnl2yt1ty" path="res://scenes/player.tscn" id="1_aamu6"]
+[ext_resource type="Script" uid="uid://dv3ug270y8p3y" path="res://scripts/phase_1.gd" id="1_e84g1"]
 [ext_resource type="MeshLibrary" uid="uid://clnwla4d03k16" path="res://sprites/tiles.meshlib" id="2_1p1l4"]
 [ext_resource type="PackedScene" uid="uid://hvvy82nss12" path="res://scenes/coin.tscn" id="3_xg61l"]
+[ext_resource type="PackedScene" uid="uid://6vkgwmyaq70a" path="res://scenes/hud.tscn" id="4_osaxv"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_h0jfm"]
 size = Vector2(15, 15)
@@ -11,6 +13,7 @@ size = Vector2(15, 15)
 data = PackedVector3Array(1, 0, 1, -1, 0, 1, 1, 0, -1, -1, 0, 1, -1, 0, -1, 1, 0, -1)
 
 [node name="Phase1" type="Node3D" unique_id=710828336]
+script = ExtResource("1_e84g1")
 
 [node name="Floor" type="StaticBody3D" parent="." unique_id=1421492126]
 
@@ -42,3 +45,5 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1167755, 2.5214767, -57.07
 
 [node name="Coin4" parent="." unique_id=1114684595 instance=ExtResource("3_xg61l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.951702, 2.5214767, 0.24864793)
+
+[node name="HUD" parent="." unique_id=1496877485 instance=ExtResource("4_osaxv")]
