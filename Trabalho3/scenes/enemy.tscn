@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://bclgwdiidlge3"]
+
+[ext_resource type="PackedScene" uid="uid://482rxnrhe64v" path="res://sprites/gdquest_bee_bot/bee_bot_skin.tscn" id="1_7p1mj"]
+[ext_resource type="Script" uid="uid://drui27ox33f4w" path="res://scripts/enemy.gd" id="1_md0e3"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h0jfm"]
+radius = 0.17089844
+height = 0.81134033
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1usrk"]
+size = Vector3(4.0139923, 2000.6685, 24.591545)
+
+[node name="Enemy" type="CharacterBody3D" unique_id=1582509546]
+script = ExtResource("1_md0e3")
+
+[node name="BeeBotSkin" parent="." unique_id=1885522340 instance=ExtResource("1_7p1mj")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=670292523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.19945973, 0.11386502)
+shape = SubResource("CapsuleShape3D_h0jfm")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1914110882]
+radius = 0.3
+
+[node name="DetectionArea" type="Area3D" parent="." unique_id=1934708352]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionArea" unique_id=1761824686]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0141067505, 1000.0158, -0.012209833)
+shape = SubResource("BoxShape3D_1usrk")
