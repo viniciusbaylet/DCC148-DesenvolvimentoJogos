@@ -17,6 +17,8 @@ enum State { PATROL, CHASE, RETURN }
 @onready var skin: Node3D = $BeeBotSkin
 @onready var detection_area: Area3D = $DetectionArea
 
+@export var end_screen: CanvasLayer
+
 var state: State = State.PATROL
 var player: Node3D = null
 var _patrol_index: int = 0
@@ -88,8 +90,28 @@ func _trigger_game_over() -> void:
 	if _is_reloading:
 		return
 	_is_reloading = true
-	if reload_on_hit:
+	
+	if not reload_on_hit:
+		return
+	
+	var tela_final := _find_end_screen()
+	if tela_final != null and tela_final.has_method("mostrar_final"):
+		tela_final.mostrar_final("Game Over", "O jogador bateu num inimigo!", "Tentar Novamente")
+	else:
 		get_tree().reload_current_scene()
+
+func _find_end_screen() -> Node:
+	if end_screen != null and is_instance_valid(end_screen):
+		return end_screen
+	var parent := get_parent()
+	if parent != null:
+		var direct := parent.get_node_or_null("End")
+		if direct != null:
+			return direct
+	var root := get_tree().current_scene
+	if root != null:
+		return root.find_child("End", true, false)
+	return null
 
 func _update_state_transitions() -> void:
 	match state:
@@ -135,7 +157,6 @@ func _set_next_patrol_target() -> void:
 	nav_agent.target_position = _get_current_patrol_point()
 
 func _face_direction(dir: Vector3, delta: float) -> void:
-	# Se o BeeBotSkin olhar para +Z em vez de -Z, troque Vector3.FORWARD por Vector3.BACK
 	var target_angle := Vector3.FORWARD.signed_angle_to(dir, Vector3.UP)
 	skin.rotation.y = lerp_angle(skin.rotation.y, target_angle, turn_speed * delta)
 

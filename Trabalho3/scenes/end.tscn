@@ -1,0 +1,78 @@
+[gd_scene format=3 uid="uid://b26h41jn7udnp"]
+
+[ext_resource type="Texture2D" uid="uid://c8ed2asqdk08q" path="res://sprites/sky1.png" id="1_3d26k"]
+[ext_resource type="Script" uid="uid://da2qvvdiv3xt2" path="res://scripts/end.gd" id="1_p7m4f"]
+[ext_resource type="FontFile" uid="uid://cchp3kf86baqu" path="res://sprites/fonts/VT323-Regular.ttf" id="2_p7m4f"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvfni"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.29411766, 0.41960785, 0.78039217, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s4tl2"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8hmjt"]
+content_margin_left = 15.0
+content_margin_top = 4.0
+content_margin_right = 15.0
+content_margin_bottom = 4.0
+bg_color = Color(0.19607843, 0.29803923, 0.6117647, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[node name="End" type="CanvasLayer" unique_id=310785747]
+script = ExtResource("1_p7m4f")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1671309594]
+position = Vector2(577, 324.5)
+scale = Vector2(0.5989584, 0.5391666)
+texture = ExtResource("1_3d26k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1591969821]
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1261773590]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 100
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=1356473807]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_p7m4f")
+theme_override_font_sizes/font_size = 40
+text = "O jogador tocou no inimigo"
+horizontal_alignment = 1
+
+[node name="BackButton" type="Button" parent="VBoxContainer" unique_id=1698681045]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_font_sizes/font_size = 18
+theme_override_styles/normal = SubResource("StyleBoxFlat_bvfni")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_s4tl2")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8hmjt")
+text = "Recomeçar"
+
+[connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

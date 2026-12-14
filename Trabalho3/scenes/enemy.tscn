@@ -4,8 +4,8 @@
 [ext_resource type="Script" uid="uid://drui27ox33f4w" path="res://scripts/enemy.gd" id="1_md0e3"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_h0jfm"]
-radius = 0.17089844
-height = 0.81134033
+radius = 0.29736328
+height = 1.8466797
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_1usrk"]
 size = Vector3(4.0139923, 2000.6685, 24.591545)

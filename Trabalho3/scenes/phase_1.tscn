@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://hvvy82nss12" path="res://scenes/coin.tscn" id="3_xg61l"]
 [ext_resource type="PackedScene" uid="uid://6vkgwmyaq70a" path="res://scenes/hud.tscn" id="4_osaxv"]
 [ext_resource type="PackedScene" uid="uid://bclgwdiidlge3" path="res://scenes/enemy.tscn" id="6_gycbl"]
+[ext_resource type="PackedScene" uid="uid://b26h41jn7udnp" path="res://scenes/end.tscn" id="7_k1y25"]
 
 [sub_resource type="PlaneMesh" id="PlaneMesh_h0jfm"]
 size = Vector2(15, 15)
@@ -54,8 +55,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1167755, 2.5214767, -46.92
 [node name="Coin4" parent="." unique_id=1114684595 instance=ExtResource("3_xg61l")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -56.951702, 2.5214767, 0.24864793)
 
-[node name="HUD" parent="." unique_id=1496877485 instance=ExtResource("4_osaxv")]
-
 [node name="Enemy" parent="." unique_id=1582509546 instance=ExtResource("6_gycbl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.078392, 2.7685199, 18.725067)
 
@@ -73,3 +72,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.095253, 2.7685199, -34.413
 
 [node name="Enemy6" parent="." unique_id=1603614504 instance=ExtResource("6_gycbl")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -21.174591, 2.7685199, -33.640976)
+
+[node name="HUD" parent="." unique_id=1496877485 instance=ExtResource("4_osaxv")]
+
+[node name="End" parent="." unique_id=310785747 instance=ExtResource("7_k1y25")]
