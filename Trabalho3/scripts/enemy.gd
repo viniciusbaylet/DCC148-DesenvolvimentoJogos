@@ -4,14 +4,14 @@ enum State { PATROL, CHASE, RETURN }
 
 @export_group("Movement")
 @export var patrol_speed: float = 4.0
-@export var chase_speed: float = 6.5
+@export var chase_speed: float = 5.0
 @export var turn_speed: float = 8.0
 @export var waypoint_reach_distance: float = 0.8
 
 @export_group("Patrol & Chase")
 @export var patrol_points: Array[Node3D] = []
 @export var lose_target_distance: float = 10.0
-@export var lose_sight_time: float = 2.0
+@export var lose_sight_time: float = 1.5
 @export var reload_on_hit: bool = true
 
 @onready var nav_agent: NavigationAgent3D = $NavigationAgent3D
