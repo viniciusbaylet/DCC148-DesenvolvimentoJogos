@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://hvvy82nss12"]
 
 [ext_resource type="Script" uid="uid://dqmlbl482545g" path="res://scripts/coin.gd" id="1_rwqht"]
+[ext_resource type="AudioStream" uid="uid://descpdf4xcydd" path="res://audios/coin_collect.mp3" id="2_i64fm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rwqht"]
 albedo_color = Color(0.9098039, 0.7607843, 0, 1)
@@ -25,5 +26,8 @@ mesh = SubResource("CylinderMesh_h0jfm")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1378761445]
 transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("CylinderShape3D_coin")
+
+[node name="CoinSound" type="AudioStreamPlayer" parent="." unique_id=2033000001]
+stream = ExtResource("2_i64fm")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -10,7 +10,7 @@ enum State { PATROL, CHASE, RETURN }
 
 @export_group("Patrol & Chase")
 @export var patrol_points: Array[Node3D] = []
-@export var lose_target_distance: float = 16.0
+@export var lose_target_distance: float = 10.0
 @export var lose_sight_time: float = 2.0
 @export var reload_on_hit: bool = true
 

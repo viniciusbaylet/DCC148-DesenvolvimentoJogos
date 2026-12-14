@@ -3,6 +3,8 @@
 [ext_resource type="Texture2D" uid="uid://c8ed2asqdk08q" path="res://sprites/sky1.png" id="1_3d26k"]
 [ext_resource type="Script" uid="uid://da2qvvdiv3xt2" path="res://scripts/end.gd" id="1_p7m4f"]
 [ext_resource type="FontFile" uid="uid://cchp3kf86baqu" path="res://sprites/fonts/VT323-Regular.ttf" id="2_p7m4f"]
+[ext_resource type="AudioStream" uid="uid://dyiud7rlub2ji" path="res://audios/gameover.ogg" id="4_s4tl2"]
+[ext_resource type="AudioStream" uid="uid://da5eh7l08kmdh" path="res://audios/SoundBonus.wav" id="5_s4tl2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bvfni"]
 content_margin_left = 15.0
@@ -74,5 +76,13 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_bvfni")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_s4tl2")
 theme_override_styles/hover = SubResource("StyleBoxFlat_8hmjt")
 text = "Recomeçar"
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=2034000001]
+process_mode = 3
+stream = ExtResource("4_s4tl2")
+
+[node name="VictorySound" type="AudioStreamPlayer" parent="." unique_id=2034000002]
+process_mode = 3
+stream = ExtResource("5_s4tl2")
 
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

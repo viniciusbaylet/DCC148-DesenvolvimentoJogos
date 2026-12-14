@@ -9,6 +9,7 @@ extends CharacterBody3D
 
 @onready var camera_3d: Camera3D = $SpringArmPivot/Camera3D
 @onready var gobot_skin: GobotSkin = $GobotSkin
+@onready var jump_sound: AudioStreamPlayer = get_node_or_null("JumpSound")
 
 var last_movement_direction: Vector3 = Vector3.BACK
 var gravity: float = -30.0
@@ -38,6 +39,8 @@ func _physics_process(delta: float) -> void:
 	var is_starting_jump := Input.is_action_just_pressed("jump") and is_on_floor()
 	if is_starting_jump:
 		velocity.y = jump_impulse
+		if jump_sound != null and jump_sound.stream != null:
+			jump_sound.play()
 		
 	move_and_slide()
 	

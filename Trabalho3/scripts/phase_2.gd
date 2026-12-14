@@ -3,7 +3,7 @@ extends Node3D
 @export var end_scene_path: String = "res://scenes/end.tscn"
 @export var victory_title: String = "Vitória!"
 @export var victory_message: String = "Você coletou todas as moedas e concluiu o jogo!"
-@export var restart_button_text: String = "Menu Inicial"
+@export var restart_button_text: String = "Créditos"
 
 @onready var hud = get_node_or_null("HUD")
 

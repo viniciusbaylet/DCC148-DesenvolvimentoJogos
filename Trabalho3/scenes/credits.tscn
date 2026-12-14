@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bxk3cs8lrhs58" path="res://scripts/credits.gd" id="1_0ctdu"]
 [ext_resource type="Texture2D" uid="uid://c8ed2asqdk08q" path="res://sprites/sky1.png" id="1_2ckv8"]
 [ext_resource type="FontFile" uid="uid://cchp3kf86baqu" path="res://sprites/fonts/VT323-Regular.ttf" id="2_0ctdu"]
+[ext_resource type="AudioStream" uid="uid://ddech2hgnt0xh" path="res://audios/credits.mp3" id="4_2fbfq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2fbfq"]
 content_margin_left = 15.0
@@ -78,7 +79,8 @@ layout_mode = 2
 theme_override_fonts/font = ExtResource("2_0ctdu")
 theme_override_font_sizes/font_size = 40
 text = "godot-4-3D-Characters
-kenney.nl"
+kenney.nl
+opengameart.org"
 horizontal_alignment = 1
 
 [node name="BackButton" type="Button" parent="VBoxContainer" unique_id=2052667098]
@@ -90,5 +92,9 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_2fbfq")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_8gwij")
 theme_override_styles/hover = SubResource("StyleBoxFlat_mah5v")
 text = "Voltar"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1220024611]
+stream = ExtResource("4_2fbfq")
+autoplay = true
 
 [connection signal="pressed" from="VBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
